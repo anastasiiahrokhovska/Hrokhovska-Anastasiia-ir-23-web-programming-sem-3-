@@ -1,4 +1,6 @@
 import { NavLink } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { selectCartCount } from '../../redux/selectors';
 import './Navigation.css';
 
 const links = [
@@ -8,6 +10,8 @@ const links = [
 ];
 
 function Navigation() {
+  const cartCount = useSelector(selectCartCount);
+
   return (
     <nav className="navigation">
       <ul className="navigation__list">
@@ -21,6 +25,9 @@ function Navigation() {
               end={to === '/'}
             >
               {title}
+              {to === '/cart' && cartCount > 0 && (
+                <span className="navigation__badge">{cartCount}</span>
+              )}
             </NavLink>
           </li>
         ))}

@@ -19,6 +19,7 @@
 | 7 | React.js: Catalog page, routing | `react-app/` | `lab-7` |
 | 8 | React.js: Item page, стан, фільтри, пошук | `react-app/` | `lab-8` |
 | 9 | React.js: підключення до REST API (axios, Loader) | `react-app/, server/` | `lab-9` |
+| 10 | React.js: Redux, сторінка кошика | `react-app/` | `lab-10` |
 
 ## Лабораторна 1 — Simple landing page
 
@@ -122,4 +123,20 @@ npm start          # http://localhost:3000
 ```bash
 cd server && npm install && npm start        # API: http://localhost:5000
 cd react-app && npm install && npm start     # SPA: http://localhost:3000
+```
+
+## Лабораторна 10 — React.js: Redux, Cart page
+
+- Підключено **Redux** і **react-redux**; усі частини лежать в окремих файлах у `react-app/src/redux/`: `actionTypes.js`, `actions.js`, `reducers.js`, `store.js`, `selectors.js`.
+- **Item:** «Add to cart» відправляє action `addToCart` через хук **`useDispatch`** — консультація потрапляє в redux store.
+- **Cart:** товари беруться зі store хуком **`useSelector`** (без `connect()`); кнопки «+», «−» і «Remove» працюють через actions `incrementCount`, `decrementCount`, `removeFromCart` та reducer.
+- У шапці біля «Cart» показується кількість доданих консультацій, на сторінці — загальна сума.
+
+## Структура репозиторію
+
+```
+landing/      лабораторні 1–2 — лендинг (HTML, CSS, трохи JS)
+crud-app/     лабораторні 3–5 — CRUD-застосунок на чистому JavaScript
+server/       лабораторні 5 і 9 — REST API (Node.js + Express)
+react-app/    лабораторні 6–10 — SPA на React (router, axios, redux)
 ```

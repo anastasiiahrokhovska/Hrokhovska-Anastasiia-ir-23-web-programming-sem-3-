@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import PrimaryButton from '../../components/PrimaryButton/PrimaryButton';
 import Select from '../../components/Select/Select';
 import Loader from '../../components/Loader/Loader';
 import { getDoctorById } from '../../api/doctorsApi';
+import { addToCart } from '../../redux/actions';
 import './Item.css';
 
 const formatOptions = [
@@ -13,6 +15,8 @@ const formatOptions = [
 
 function Item() {
   const { id } = useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [doctor, setDoctor] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [format, setFormat] = useState('online');
@@ -40,6 +44,12 @@ function Item() {
     );
   }
 
+  // Redux flow: the action goes to the reducer, the item appears in the store
+  const handleAddToCart = () => {
+    dispatch(addToCart(doctor, count, format));
+    navigate('/cart');
+  };
+
   const { name, specialty, experience, price, description } = doctor;
   const initials = name.split(' ').map((word) => word[0]).join('');
 
@@ -63,7 +73,7 @@ function Item() {
                 min="1"
                 max="10"
                 value={count}
-                onChange={(event) => setCount(Number(event.target.value))}
+                onChange={(event) => setCount(Math.max(1, Number(event.target.value)))}
               />
             </label>
             <Select
@@ -80,7 +90,7 @@ function Item() {
         <p className="item__price">Price: <strong>$ {price * count}</strong></p>
         <div className="item__actions">
           <PrimaryButton variant="outline" to="/catalog">Go back</PrimaryButton>
-          <PrimaryButton>Add to cart</PrimaryButton>
+          <PrimaryButton onClick={handleAddToCart}>Add to cart</PrimaryButton>
         </div>
       </div>
     </section>
