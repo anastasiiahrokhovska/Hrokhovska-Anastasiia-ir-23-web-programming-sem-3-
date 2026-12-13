@@ -1,0 +1,50 @@
+.doctor-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.doctor-card__picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e6f0fe, #c9defc);
+  color: var(--color-primary);
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.doctor-card__name {
+  font-size: 20px;
+}
+
+.doctor-card__specialty {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.doctor-card__description {
+  flex: 1;
+  margin-bottom: 18px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.doctor-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.doctor-card__price strong {
+  font-size: 18px;
+}

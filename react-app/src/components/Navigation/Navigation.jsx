@@ -1,23 +1,27 @@
+import { NavLink } from 'react-router-dom';
 import './Navigation.css';
 
 const links = [
-  { title: 'Home', href: '/' },
-  { title: 'Catalog', href: '/catalog' },
-  { title: 'Cart', href: '/cart' },
+  { title: 'Home', to: '/' },
+  { title: 'Catalog', to: '/catalog' },
+  { title: 'Cart', to: '/cart' },
 ];
 
 function Navigation() {
   return (
     <nav className="navigation">
       <ul className="navigation__list">
-        {links.map(({ title, href }) => (
+        {links.map(({ title, to }) => (
           <li key={title}>
-            <a
-              className={`navigation__link ${href === '/' ? 'navigation__link--active' : ''}`}
-              href={href}
+            <NavLink
+              className={({ isActive }) =>
+                `navigation__link ${isActive ? 'navigation__link--active' : ''}`
+              }
+              to={to}
+              end={to === '/'}
             >
               {title}
-            </a>
+            </NavLink>
           </li>
         ))}
       </ul>

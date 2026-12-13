@@ -1,5 +1,6 @@
 import Hero from '../../components/Hero/Hero';
 import Tile from '../../components/Tile/Tile';
+import PrimaryButton from '../../components/PrimaryButton/PrimaryButton';
 import './Home.css';
 
 const tiles = [
@@ -30,7 +31,7 @@ function Home() {
             <Tile key={tile.title} {...tile} />
           ))}
         </ul>
-        <button className="home__button" type="button">View more</button>
+        <PrimaryButton>View more</PrimaryButton>
       </section>
     </>
   );

@@ -45,3 +45,9 @@ ul {
 .app__content {
   flex: 1;
 }
+
+.app__stub {
+  padding-top: 60px;
+  text-align: center;
+  color: var(--color-muted);
+}

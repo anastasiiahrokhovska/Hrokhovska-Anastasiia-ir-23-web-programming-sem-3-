@@ -16,6 +16,7 @@
 | 4 | CRUD JS App: Create/Edit pages, валідація, модальне вікно | `crud-app/` | `lab-4` |
 | 5 | CRUD JS App: Backend (REST API, fetch) | `crud-app/, server/` | `lab-5` |
 | 6 | React.js: Home page | `react-app/` | `lab-6` |
+| 7 | React.js: Catalog page, routing | `react-app/` | `lab-7` |
 
 ## Лабораторна 1 — Simple landing page
 
@@ -91,3 +92,10 @@ cd react-app
 npm install
 npm start          # http://localhost:3000
 ```
+
+## Лабораторна 7 — React.js: Catalog page
+
+- Додано сторінку каталогу `containers/Catalog`; список лікарів рендериться через `array.map()` з `src/data/doctors.js`.
+- Маршрутизація на **react-router-dom**: `BrowserRouter`, `Routes`, `Route`, у навігації — `NavLink` з підсвіткою активної сторінки.
+- Кожен UI-елемент має власний компонент: `PrimaryButton.jsx`, `Select.jsx`, `DoctorCard.jsx`, `CatalogFilters.jsx`.
+- Фільтри, пошук і «View more» поки що лише відображаються (функціональність — у лабораторній 8).
