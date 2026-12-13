@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trafalgar — Doctors</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="index.html">Trafalgar</a>
+    <nav class="header__nav">
+      <a class="header__link header__link--active" href="index.html">My doctors</a>
+    </nav>
+    <form class="search" id="search-form">
+      <input class="search__input" id="search-input" type="search" placeholder="Type doctor name...">
+      <button class="button button--primary" type="submit">Search</button>
+      <button class="button button--secondary" id="search-clear" type="button">Clear</button>
+    </form>
+  </header>
+
+  <main class="page">
+    <aside class="manage">
+      <h2 class="manage__title">Manage doctors</h2>
+      <label class="manage__row">
+        <span>Sort by consultation price</span>
+        <input class="manage__checkbox" id="sort-toggle" type="checkbox">
+      </label>
+      <div class="manage__row">
+        <span>Count total price</span>
+        <button class="button button--primary" id="count-button" type="button">Count</button>
+      </div>
+      <p class="manage__total">Total price: <strong id="total-price">0</strong> $</p>
+    </aside>
+
+    <section class="doctors">
+      <h1 class="doctors__title">Doctors</h1>
+      <ul class="doctors__list" id="doctors-list"></ul>
+      <p class="doctors__empty" id="doctors-empty" hidden>No doctors found</p>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

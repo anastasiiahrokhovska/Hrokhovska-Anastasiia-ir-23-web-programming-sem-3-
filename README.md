@@ -12,6 +12,7 @@
 |---|------|-------|-----|
 | 1 | Simple landing page | `landing/` | `lab-1` |
 | 2 | Advanced landing (адаптивність, анімації) | `landing/` | `lab-2` |
+| 3 | CRUD JS App: View page (sort, search, count) | `crud-app/` | `lab-3` |
 
 ## Лабораторна 1 — Simple landing page
 
@@ -27,3 +28,14 @@
 - CSS розбито на логічні файли: `base.css`, `components/`, `layout/`, `sections/`, `animations.css`, `responsive.css`.
 
 **Запуск:** відкрити `landing/index.html` у браузері й змінювати ширину вікна.
+
+## Лабораторна 3 — CRUD JavaScript App: View Page
+
+Сторінка перегляду списку лікарів (сутність `Doctor`: ім'я, спеціальність, стаж, ціна консультації) на чистому JavaScript.
+
+- **Сортування** за ціною консультації — `Array.sort()` (перемикач «Sort by consultation price»).
+- **Пошук** за іменем — `Array.filter()`.
+- **Підрахунок** сумарної ціни показаних лікарів — `Array.reduce()`.
+- Робота з DOM винесена в `js/dom.js` (`querySelector`, `insertAdjacentHTML`), дані — у `js/data.js`, логіка — у `js/app.js`.
+
+**Запуск:** відкрити `crud-app/index.html` у браузері.
