@@ -11,9 +11,19 @@
 | № | Тема | Папка | Гілка |
 |---|------|-------|-----|
 | 1 | Simple landing page | `landing/` | `lab-1` |
+| 2 | Advanced landing (адаптивність, анімації) | `landing/` | `lab-2` |
 
 ## Лабораторна 1 — Simple landing page
 
 Статичний лендинг Trafalgar: семантичні теги (`header`, `nav`, `main`, `section`, `footer`, `figure`), іменування класів за BEM, CSS-змінні для палітри. Адаптивність на цьому етапі не потрібна.
 
 **Запуск:** відкрити `landing/index.html` у браузері.
+
+## Лабораторна 2 — Advanced landing
+
+- Повна адаптивність від 320px (iPhone 5s) до 2560px (4K): брейкпоінти 1100px, 768px, 360px у `css/responsive.css`.
+- На малих екранах шапка згортається в «гамбургер» (`css/components/burger.css`, `js/menu.js`).
+- П'ять анімацій у `css/animations.css`: поява hero-блоку, «плаваюча» ілюстрація, підняття карток при наведенні, плавна зміна кольору кнопок і посилань, поява секцій під час прокручування.
+- CSS розбито на логічні файли: `base.css`, `components/`, `layout/`, `sections/`, `animations.css`, `responsive.css`.
+
+**Запуск:** відкрити `landing/index.html` у браузері й змінювати ширину вікна.

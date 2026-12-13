@@ -1,0 +1,47 @@
+.services {
+  padding: 60px 0 120px;
+}
+
+.services__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  margin: 64px 0 56px;
+}
+
+.services__button,
+.articles__button {
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.service-card {
+  padding: 40px 32px;
+  border-radius: var(--radius-card);
+  background: var(--color-light);
+  box-shadow: var(--shadow-card);
+}
+
+.service-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: var(--color-bg-soft);
+  font-size: 30px;
+}
+
+.service-card__title {
+  margin-bottom: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.service-card__text {
+  font-weight: 300;
+}

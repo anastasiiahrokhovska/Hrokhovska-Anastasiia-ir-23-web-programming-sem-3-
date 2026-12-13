@@ -6,7 +6,18 @@
   <title>Trafalgar — Virtual healthcare for you</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/burger.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/services.css">
+  <link rel="stylesheet" href="css/sections/feature.css">
+  <link rel="stylesheet" href="css/sections/testimonials.css">
+  <link rel="stylesheet" href="css/sections/articles.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
   <header class="header">
@@ -15,7 +26,12 @@
         <span class="logo__mark">T</span>
         <span class="logo__text">Trafalgar</span>
       </a>
-      <nav class="nav">
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+      <nav class="nav" id="main-nav">
         <ul class="nav__list">
           <li class="nav__item"><a class="nav__link nav__link--active" href="#">Home</a></li>
           <li class="nav__item"><a class="nav__link" href="#services">Find a doctor</a></li>
@@ -43,7 +59,7 @@
       <div class="container">
         <h2 class="section-title section-title--centered">Our services</h2>
         <p class="section-text section-text--centered">We provide to you the best choices for you. Adjust it to your health needs and make sure you undergo treatment with our highly qualified doctors</p>
-        <ul class="services__list">
+        <ul class="services__list reveal">
           <li class="service-card">
             <span class="service-card__icon" aria-hidden="true">&#128269;</span>
             <h3 class="service-card__title">Search doctor</h3>
@@ -80,7 +96,7 @@
     </section>
 
     <section class="feature" id="providers">
-      <div class="container feature__inner">
+      <div class="container feature__inner reveal">
         <img class="feature__image" src="img/providers.svg" alt="Two healthcare providers">
         <div class="feature__content">
           <h2 class="section-title">Leading healthcare providers</h2>
@@ -91,7 +107,7 @@
     </section>
 
     <section class="feature feature--reversed" id="apps">
-      <div class="container feature__inner">
+      <div class="container feature__inner reveal">
         <div class="feature__content">
           <h2 class="section-title">Download our mobile apps</h2>
           <p class="section-text">Our dedicated patient engagement app and web portal allow you to access information instantaneously (no tedious form, long calls, or administrative hassle) and securely</p>
@@ -103,7 +119,7 @@
 
     <section class="testimonials" id="testimonials">
       <div class="container">
-        <div class="testimonials__box">
+        <div class="testimonials__box reveal">
           <h2 class="section-title section-title--light">What our customer are saying</h2>
           <figure class="testimonial">
             <div class="testimonial__author">
@@ -122,7 +138,7 @@
     <section class="articles" id="articles">
       <div class="container">
         <h2 class="section-title section-title--centered">Check out our latest article</h2>
-        <ul class="articles__list">
+        <ul class="articles__list reveal">
           <li class="article-card">
             <img class="article-card__image" src="img/article-1.svg" alt="">
             <div class="article-card__body">
@@ -192,5 +208,6 @@
       </div>
     </div>
   </footer>
+  <script src="js/menu.js"></script>
 </body>
 </html>

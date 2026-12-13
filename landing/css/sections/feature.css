@@ -1,0 +1,22 @@
+.feature {
+  padding: 60px 0;
+}
+
+.feature__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+.feature__content {
+  max-width: 520px;
+}
+
+.feature__content .section-text {
+  margin-bottom: 40px;
+}
+
+.feature__image {
+  width: 560px;
+}
