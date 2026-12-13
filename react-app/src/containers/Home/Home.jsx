@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Hero from '../../components/Hero/Hero';
 import Tile from '../../components/Tile/Tile';
 import PrimaryButton from '../../components/PrimaryButton/PrimaryButton';
@@ -21,17 +22,40 @@ const tiles = [
   },
 ];
 
+const moreTiles = [
+  {
+    icon: 'Rx',
+    title: 'Online pharmacy',
+    text: 'Order the prescribed medicines right after the consultation.',
+  },
+  {
+    icon: 'i',
+    title: 'Details info',
+    text: 'Every doctor has a page with specialty, experience and description.',
+  },
+  {
+    icon: '#',
+    title: 'Tracking',
+    text: 'Keep the history of your consultations and health data in one place.',
+  },
+];
+
 function Home() {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const visibleTiles = isExpanded ? [...tiles, ...moreTiles] : tiles;
+
   return (
     <>
       <Hero />
       <section className="home container">
         <ul className="home__tiles">
-          {tiles.map((tile) => (
+          {visibleTiles.map((tile) => (
             <Tile key={tile.title} {...tile} />
           ))}
         </ul>
-        <PrimaryButton>View more</PrimaryButton>
+        <PrimaryButton onClick={() => setIsExpanded(!isExpanded)}>
+          {isExpanded ? 'View less' : 'View more'}
+        </PrimaryButton>
       </section>
     </>
   );

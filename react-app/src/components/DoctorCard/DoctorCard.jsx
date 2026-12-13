@@ -4,7 +4,7 @@ import './DoctorCard.css';
 const getInitials = (name) => name.split(' ').map((word) => word[0]).join('');
 
 function DoctorCard({ doctor }) {
-  const { name, specialty, experience, price, description } = doctor;
+  const { id, name, specialty, experience, price, description } = doctor;
 
   return (
     <li className="doctor-card">
@@ -16,7 +16,7 @@ function DoctorCard({ doctor }) {
         <p className="doctor-card__price">
           Price: <strong>$ {price}</strong>
         </p>
-        <PrimaryButton variant="outline">View more</PrimaryButton>
+        <PrimaryButton variant="outline" to={`/catalog/${id}`}>View more</PrimaryButton>
       </div>
     </li>
   );

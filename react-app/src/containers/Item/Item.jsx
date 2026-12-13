@@ -1,0 +1,77 @@
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import PrimaryButton from '../../components/PrimaryButton/PrimaryButton';
+import Select from '../../components/Select/Select';
+import { useDoctors } from '../../context/DoctorsContext';
+import './Item.css';
+
+const formatOptions = [
+  { value: 'online', title: 'Online call' },
+  { value: 'clinic', title: 'Visit to the clinic' },
+];
+
+function Item() {
+  const { id } = useParams();
+  const { getDoctorById } = useDoctors();
+  const [format, setFormat] = useState('online');
+  const [count, setCount] = useState(1);
+
+  const doctor = getDoctorById(id);
+
+  if (!doctor) {
+    return (
+      <section className="item container">
+        <h1 className="item__name">Doctor not found</h1>
+        <PrimaryButton variant="outline" to="/catalog">Go back</PrimaryButton>
+      </section>
+    );
+  }
+
+  const { name, specialty, experience, price, description } = doctor;
+  const initials = name.split(' ').map((word) => word[0]).join('');
+
+  return (
+    <section className="item container">
+      <div className="item__main">
+        <div className="item__picture">{initials}</div>
+        <div className="item__info">
+          <ul className="item__tags">
+            <li className="item__tag">{specialty}</li>
+            <li className="item__tag item__tag--dark">{experience} years of experience</li>
+          </ul>
+          <h1 className="item__name">{name}</h1>
+          <p className="item__description">{description}</p>
+          <div className="item__fields">
+            <label className="item__field">
+              <span className="item__field-label">Consultations</span>
+              <input
+                className="item__count"
+                type="number"
+                min="1"
+                max="10"
+                value={count}
+                onChange={(event) => setCount(Number(event.target.value))}
+              />
+            </label>
+            <Select
+              label="Format"
+              name="format"
+              options={formatOptions}
+              value={format}
+              onChange={(event) => setFormat(event.target.value)}
+            />
+          </div>
+        </div>
+      </div>
+      <div className="item__bottom">
+        <p className="item__price">Price: <strong>$ {price * count}</strong></p>
+        <div className="item__actions">
+          <PrimaryButton variant="outline" to="/catalog">Go back</PrimaryButton>
+          <PrimaryButton>Add to cart</PrimaryButton>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Item;

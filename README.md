@@ -17,6 +17,7 @@
 | 5 | CRUD JS App: Backend (REST API, fetch) | `crud-app/, server/` | `lab-5` |
 | 6 | React.js: Home page | `react-app/` | `lab-6` |
 | 7 | React.js: Catalog page, routing | `react-app/` | `lab-7` |
+| 8 | React.js: Item page, стан, фільтри, пошук | `react-app/` | `lab-8` |
 
 ## Лабораторна 1 — Simple landing page
 
@@ -99,3 +100,10 @@ npm start          # http://localhost:3000
 - Маршрутизація на **react-router-dom**: `BrowserRouter`, `Routes`, `Route`, у навігації — `NavLink` з підсвіткою активної сторінки.
 - Кожен UI-елемент має власний компонент: `PrimaryButton.jsx`, `Select.jsx`, `DoctorCard.jsx`, `CatalogFilters.jsx`.
 - Фільтри, пошук і «View more» поки що лише відображаються (функціональність — у лабораторній 8).
+
+## Лабораторна 8 — React.js: Item page
+
+- Лікарі зберігаються в **контексті** `context/DoctorsContext.jsx` (`createContext` + `useState`), компоненти читають їх хуком `useContext` (обгортка `useDoctors`).
+- **Home:** кнопка «View more» показує додаткові плитки на тій самій сторінці (`useState`).
+- **Catalog:** працюють фільтри за спеціальністю, стажем і ціною (кнопка «Apply») та пошук за іменем.
+- **Item:** нова сторінка `/catalog/:id` (`useParams`); «View more» на картці веде на сторінку відповідного лікаря, дані беруться з контексту. Ціна перераховується залежно від кількості консультацій.
