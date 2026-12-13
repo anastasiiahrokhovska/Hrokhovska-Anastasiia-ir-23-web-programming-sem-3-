@@ -15,6 +15,7 @@
 | 3 | CRUD JS App: View page (sort, search, count) | `crud-app/` | `lab-3` |
 | 4 | CRUD JS App: Create/Edit pages, валідація, модальне вікно | `crud-app/` | `lab-4` |
 | 5 | CRUD JS App: Backend (REST API, fetch) | `crud-app/, server/` | `lab-5` |
+| 6 | React.js: Home page | `react-app/` | `lab-6` |
 
 ## Лабораторна 1 — Simple landing page
 
@@ -76,3 +77,17 @@ npm start          # http://localhost:5000
 ```
 
 Після цього відкрити <http://localhost:5000/> (сервер сам роздає `crud-app/`) або файл `crud-app/index.html`.
+
+## Лабораторна 6 — React.js: Home page
+
+- Проєкт створено через **create-react-app**; `public/index.html` не змінювався — уся розмітка написана на React.
+- Лише **функціональні компоненти**, кожен в окремому файлі зі своїм CSS: `Header`, `Navigation`, `Hero`, `Tile`, `Footer` та сторінка `containers/Home`.
+- Сторінка повторює wireframe: шапка з навігацією, hero-блок, три плитки, кнопка «View more», футер.
+
+**Запуск:**
+
+```bash
+cd react-app
+npm install
+npm start          # http://localhost:3000
+```

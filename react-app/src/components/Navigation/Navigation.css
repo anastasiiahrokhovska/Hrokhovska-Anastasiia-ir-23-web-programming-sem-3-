@@ -1,0 +1,21 @@
+.navigation__list {
+  display: flex;
+  gap: 36px;
+}
+
+.navigation__link {
+  padding: 6px 0;
+  color: var(--color-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.navigation__link:hover,
+.navigation__link--active {
+  color: var(--color-dark);
+  border-color: var(--color-primary);
+}
+
+.navigation__link--active {
+  font-weight: 700;
+}

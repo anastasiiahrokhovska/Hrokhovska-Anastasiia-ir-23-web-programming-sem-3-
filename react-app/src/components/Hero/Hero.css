@@ -1,0 +1,25 @@
+.hero {
+  padding: 56px 0;
+  background: var(--color-soft);
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.hero__image {
+  width: 44%;
+}
+
+.hero__title {
+  margin-bottom: 20px;
+  font-size: 44px;
+  line-height: 1.2;
+}
+
+.hero__text {
+  font-size: 18px;
+  color: var(--color-muted);
+}
