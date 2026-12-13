@@ -19,6 +19,7 @@ const doctorTemplate = ({ id, name, specialty, experience, price }) => `
     <p class="doctor-card__info">Consultation: <strong>${price} $</strong></p>
     <div class="doctor-card__actions">
       <a class="button button--secondary" href="edit.html?id=${id}">Edit</a>
+      <button class="button button--danger" type="button" data-action="remove">Remove</button>
     </div>
   </li>`;
 
@@ -32,4 +33,11 @@ const renderDoctors = (items) => {
 
 const renderTotal = (value) => {
   totalPrice.textContent = value;
+};
+
+const doctorsError = document.getElementById('doctors-error');
+
+const renderError = (message) => {
+  doctorsError.textContent = message;
+  doctorsError.hidden = !message;
 };

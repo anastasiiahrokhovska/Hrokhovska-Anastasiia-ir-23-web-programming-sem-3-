@@ -193,3 +193,11 @@ body {
 .doctor-card__actions .button {
   flex: 1;
 }
+
+.doctors__error {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: var(--color-danger);
+}

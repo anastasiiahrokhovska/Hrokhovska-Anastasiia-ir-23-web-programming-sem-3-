@@ -31,20 +31,20 @@ const fillForm = (doctor) => {
   form.elements.price.value = doctor.price;
 };
 
+const showNotFound = () => {
+  openModal({
+    title: 'Doctor not found',
+    messages: ['Return to the list and choose a doctor to edit'],
+    onClose: () => { window.location.href = 'index.html'; },
+  });
+};
+
+// READ one doctor with GET to prefill the edit form
 if (isEditPage) {
-  const doctor = getDoctorById(doctorId);
-  if (doctor) {
-    fillForm(doctor);
-  } else {
-    openModal({
-      title: 'Doctor not found',
-      messages: ['Return to the list and choose a doctor to edit'],
-      onClose: () => { window.location.href = 'index.html'; },
-    });
-  }
+  getDoctorById(doctorId).then(fillForm).catch(showNotFound);
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const inputs = [...form.elements].filter((element) => element.name);
@@ -65,10 +65,16 @@ form.addEventListener('submit', (event) => {
     price: Number(form.elements.price.value),
   };
 
-  if (isEditPage) {
-    updateDoctor(doctorId, doctor);
-  } else {
-    addDoctor(doctor);
+  // CREATE with POST or UPDATE with PUT
+  try {
+    if (isEditPage) {
+      await updateDoctor(doctorId, doctor);
+    } else {
+      await postDoctor(doctor);
+    }
+  } catch (error) {
+    openModal({ title: 'Server error', messages: [error.message] });
+    return;
   }
 
   openModal({

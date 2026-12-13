@@ -4,13 +4,13 @@ const searchClear = document.getElementById('search-clear');
 const sortToggle = document.getElementById('sort-toggle');
 const countButton = document.getElementById('count-button');
 
-// the list now comes from localStorage (see js/storage.js)
-const storedDoctors = loadDoctors();
+// the list now comes from the REST API (see js/api.js)
+let doctors = [];
 let searchQuery = '';
 
 // search (filter) + sort (sort) are applied to a copy, the source array stays untouched
 const getVisibleDoctors = () => {
-  const found = storedDoctors.filter((doctor) =>
+  const found = doctors.filter((doctor) =>
     doctor.name.toLowerCase().includes(searchQuery)
   );
 
@@ -45,4 +45,28 @@ countButton.addEventListener('click', () => {
   renderTotal(total);
 });
 
-refresh();
+// READ: load all doctors with GET
+const loadDoctors = async () => {
+  try {
+    doctors = await getAllDoctors();
+    renderError('');
+    refresh();
+  } catch (error) {
+    renderError(`Cannot load doctors: ${error.message}. Is the server running?`);
+  }
+};
+
+// DELETE: one listener on the list handles every "Remove" button
+doctorsList.addEventListener('click', async (event) => {
+  if (event.target.dataset.action !== 'remove') return;
+
+  const card = event.target.closest('.doctor-card');
+  try {
+    await deleteDoctor(card.dataset.id);
+    await loadDoctors();
+  } catch (error) {
+    renderError(`Cannot remove doctor: ${error.message}`);
+  }
+});
+
+loadDoctors();

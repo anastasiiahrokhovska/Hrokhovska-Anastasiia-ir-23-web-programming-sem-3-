@@ -14,6 +14,7 @@
 | 2 | Advanced landing (адаптивність, анімації) | `landing/` | `lab-2` |
 | 3 | CRUD JS App: View page (sort, search, count) | `crud-app/` | `lab-3` |
 | 4 | CRUD JS App: Create/Edit pages, валідація, модальне вікно | `crud-app/` | `lab-4` |
+| 5 | CRUD JS App: Backend (REST API, fetch) | `crud-app/, server/` | `lab-5` |
 
 ## Лабораторна 1 — Simple landing page
 
@@ -49,3 +50,29 @@
 - До появи бекенду дані зберігаються в `localStorage` (`js/storage.js`).
 
 **Запуск:** відкрити `crud-app/index.html`, далі «Create doctor» або «Edit» на картці.
+
+## Лабораторна 5 — CRUD JavaScript App: Backend
+
+- REST API на **Node.js + Express** (`server/index.js`), дані зберігаються у файлі `server/doctors.json`, CORS увімкнено пакетом `cors`.
+- Усі операції CRUD виконуються відповідними HTTP-методами:
+
+| Операція | Метод | URL |
+|----------|-------|-----|
+| Отримати всіх лікарів | `GET` | `/api/doctors` |
+| Отримати одного лікаря | `GET` | `/api/doctors/:id` |
+| Створити | `POST` | `/api/doctors` |
+| Оновити | `PUT` | `/api/doctors/:id` |
+| Видалити | `DELETE` | `/api/doctors/:id` |
+
+- На фронтенді всі запити зібрані в `crud-app/js/api.js` (функція `baseFetch` на основі `fetch()`); `localStorage` більше не використовується.
+- Сервер перевіряє дані й повертає `400` з описом помилок або `404`, якщо лікаря не знайдено.
+
+**Запуск:**
+
+```bash
+cd server
+npm install
+npm start          # http://localhost:5000
+```
+
+Після цього відкрити <http://localhost:5000/> (сервер сам роздає `crud-app/`) або файл `crud-app/index.html`.
