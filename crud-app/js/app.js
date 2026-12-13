@@ -4,11 +4,13 @@ const searchClear = document.getElementById('search-clear');
 const sortToggle = document.getElementById('sort-toggle');
 const countButton = document.getElementById('count-button');
 
+// the list now comes from localStorage (see js/storage.js)
+const storedDoctors = loadDoctors();
 let searchQuery = '';
 
 // search (filter) + sort (sort) are applied to a copy, the source array stays untouched
 const getVisibleDoctors = () => {
-  const found = doctors.filter((doctor) =>
+  const found = storedDoctors.filter((doctor) =>
     doctor.name.toLowerCase().includes(searchQuery)
   );
 

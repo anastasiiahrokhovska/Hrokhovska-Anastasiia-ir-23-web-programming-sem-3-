@@ -13,6 +13,7 @@
 | 1 | Simple landing page | `landing/` | `lab-1` |
 | 2 | Advanced landing (адаптивність, анімації) | `landing/` | `lab-2` |
 | 3 | CRUD JS App: View page (sort, search, count) | `crud-app/` | `lab-3` |
+| 4 | CRUD JS App: Create/Edit pages, валідація, модальне вікно | `crud-app/` | `lab-4` |
 
 ## Лабораторна 1 — Simple landing page
 
@@ -39,3 +40,12 @@
 - Робота з DOM винесена в `js/dom.js` (`querySelector`, `insertAdjacentHTML`), дані — у `js/data.js`, логіка — у `js/app.js`.
 
 **Запуск:** відкрити `crud-app/index.html` у браузері.
+
+## Лабораторна 4 — CRUD JavaScript App: Create/Edit Pages
+
+- Додано сторінки `create.html` та `edit.html` з однією спільною логікою `js/form.js`.
+- Валідація задана **HTML-атрибутами** (`required`, `minlength`, `maxlength`, `pattern`, `min`, `max`, `step`); JavaScript читає `ValidityState` кожного поля і формує зрозумілі повідомлення.
+- Про помилки користувача інформує **стилізоване модальне вікно** (`js/modal.js`, `css/form.css`) замість `alert()` — закривається кнопкою, кліком по фону або клавішею Esc.
+- До появи бекенду дані зберігаються в `localStorage` (`js/storage.js`).
+
+**Запуск:** відкрити `crud-app/index.html`, далі «Create doctor» або «Edit» на картці.

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trafalgar — Edit doctor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="index.html">Trafalgar</a>
+    <nav class="header__nav">
+      <a class="header__link" href="index.html">My doctors</a>
+      <a class="header__link" href="create.html">Create doctor</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1 class="form-page__title">Edit doctor</h1>
+    <form class="form" id="doctor-form" data-mode="edit" novalidate>
+      <label class="form__field">
+        <span class="form__label">Full name</span>
+        <input class="form__input" name="name" type="text" placeholder="Olena Kovalenko"
+               required minlength="3" maxlength="60" pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ' \-]+">
+      </label>
+      <label class="form__field">
+        <span class="form__label">Specialty</span>
+        <select class="form__input" name="specialty" required>
+          <option value="">Choose specialty</option>
+          <option>Cardiologist</option>
+          <option>Neurologist</option>
+          <option>Pediatrician</option>
+          <option>Dermatologist</option>
+          <option>Therapist</option>
+          <option>Surgeon</option>
+        </select>
+      </label>
+      <label class="form__field">
+        <span class="form__label">Experience, years</span>
+        <input class="form__input" name="experience" type="number" placeholder="10"
+               required min="0" max="60" step="1">
+      </label>
+      <label class="form__field">
+        <span class="form__label">Consultation price, $</span>
+        <input class="form__input" name="price" type="number" placeholder="50"
+               required min="1" max="1000" step="1">
+      </label>
+      <div class="form__actions">
+        <button class="button button--primary" type="submit">Save changes</button>
+        <a class="button button--secondary" href="index.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__window">
+      <h2 class="modal__title" id="modal-title"></h2>
+      <ul class="modal__list" id="modal-list"></ul>
+      <button class="button button--primary" id="modal-close" type="button">OK</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

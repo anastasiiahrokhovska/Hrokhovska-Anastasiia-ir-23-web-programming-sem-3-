@@ -17,6 +17,9 @@ const doctorTemplate = ({ id, name, specialty, experience, price }) => `
     <p class="doctor-card__specialty">${specialty}</p>
     <p class="doctor-card__info">Experience: <strong>${experience} years</strong></p>
     <p class="doctor-card__info">Consultation: <strong>${price} $</strong></p>
+    <div class="doctor-card__actions">
+      <a class="button button--secondary" href="edit.html?id=${id}">Edit</a>
+    </div>
   </li>`;
 
 const renderDoctors = (items) => {
