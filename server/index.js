@@ -25,9 +25,21 @@ const validateDoctor = ({ name, specialty, experience, price }) => {
   return errors;
 };
 
-// READ all
+// small artificial delay, so the loader on the React pages is visible
+const DELAY_MS = Number(process.env.DELAY_MS ?? 600);
+app.use('/api', (req, res, next) => setTimeout(next, DELAY_MS));
+
+// READ all, optional filters: ?specialty=Surgeon&experience=10&price=60&search=olena
 app.get('/api/doctors', (req, res) => {
-  res.json(readDoctors());
+  const { specialty, experience, price, search } = req.query;
+
+  const doctors = readDoctors()
+    .filter((doctor) => !specialty || doctor.specialty === specialty)
+    .filter((doctor) => !experience || doctor.experience >= Number(experience))
+    .filter((doctor) => !price || doctor.price <= Number(price))
+    .filter((doctor) => !search || doctor.name.toLowerCase().includes(search.toLowerCase()));
+
+  res.json(doctors);
 });
 
 // READ one
@@ -43,13 +55,14 @@ app.post('/api/doctors', (req, res) => {
   if (errors.length) return res.status(400).json({ message: errors.join('; ') });
 
   const doctors = readDoctors();
-  const { name, specialty, experience, price } = req.body;
+  const { name, specialty, experience, price, description = '' } = req.body;
   const doctor = {
     id: doctors.reduce((max, item) => Math.max(max, item.id), 0) + 1,
     name: name.trim(),
     specialty,
     experience,
     price,
+    description,
   };
   writeDoctors([...doctors, doctor]);
   res.status(201).json(doctor);
@@ -65,7 +78,8 @@ app.put('/api/doctors/:id', (req, res) => {
   if (errors.length) return res.status(400).json({ message: errors.join('; ') });
 
   const { name, specialty, experience, price } = req.body;
-  const updated = { id, name: name.trim(), specialty, experience, price };
+  const previous = doctors.find((item) => item.id === id);
+  const updated = { ...previous, name: name.trim(), specialty, experience, price };
   writeDoctors(doctors.map((item) => (item.id === id ? updated : item)));
   res.json(updated);
 });

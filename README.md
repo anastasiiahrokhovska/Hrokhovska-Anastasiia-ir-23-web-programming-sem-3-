@@ -18,6 +18,7 @@
 | 6 | React.js: Home page | `react-app/` | `lab-6` |
 | 7 | React.js: Catalog page, routing | `react-app/` | `lab-7` |
 | 8 | React.js: Item page, стан, фільтри, пошук | `react-app/` | `lab-8` |
+| 9 | React.js: підключення до REST API (axios, Loader) | `react-app/, server/` | `lab-9` |
 
 ## Лабораторна 1 — Simple landing page
 
@@ -107,3 +108,18 @@ npm start          # http://localhost:3000
 - **Home:** кнопка «View more» показує додаткові плитки на тій самій сторінці (`useState`).
 - **Catalog:** працюють фільтри за спеціальністю, стажем і ціною (кнопка «Apply») та пошук за іменем.
 - **Item:** нова сторінка `/catalog/:id` (`useParams`); «View more» на картці веде на сторінку відповідного лікаря, дані беруться з контексту. Ціна перераховується залежно від кількості консультацій.
+
+## Лабораторна 9 — React.js: Connecting to REST API
+
+- Усі HTTP-запити виконуються бібліотекою **axios** і зібрані в одному файлі `react-app/src/api/doctorsApi.js`.
+- **Catalog:** список лікарів отримується з бекенду методом `GET /api/doctors`; фільтри передаються як URL-параметри, наприклад `GET /api/doctors?experience=10&price=60`. Пошук за іменем залишено на клієнті.
+- **Item:** дані одного лікаря — `GET /api/doctors/:id`.
+- Поки відповідь не отримана, показується компонент **`Loader`** (CSS-спінер). Щоб його було видно локально, сервер відповідає із затримкою 600 мс (`DELAY_MS`).
+- Бекенд із лабораторної 5 розширено: фільтрація за query-параметрами та поле `description`.
+
+**Запуск (два термінали):**
+
+```bash
+cd server && npm install && npm start        # API: http://localhost:5000
+cd react-app && npm install && npm start     # SPA: http://localhost:3000
+```

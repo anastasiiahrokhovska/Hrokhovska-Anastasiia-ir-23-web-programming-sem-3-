@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import PrimaryButton from '../../components/PrimaryButton/PrimaryButton';
 import Select from '../../components/Select/Select';
-import { useDoctors } from '../../context/DoctorsContext';
+import Loader from '../../components/Loader/Loader';
+import { getDoctorById } from '../../api/doctorsApi';
 import './Item.css';
 
 const formatOptions = [
@@ -12,11 +13,23 @@ const formatOptions = [
 
 function Item() {
   const { id } = useParams();
-  const { getDoctorById } = useDoctors();
+  const [doctor, setDoctor] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [format, setFormat] = useState('online');
   const [count, setCount] = useState(1);
 
-  const doctor = getDoctorById(id);
+  // GET one doctor by id from the backend
+  useEffect(() => {
+    setIsLoading(true);
+    getDoctorById(id)
+      .then(setDoctor)
+      .catch(() => setDoctor(null))
+      .finally(() => setIsLoading(false));
+  }, [id]);
+
+  if (isLoading) {
+    return <Loader />;
+  }
 
   if (!doctor) {
     return (
